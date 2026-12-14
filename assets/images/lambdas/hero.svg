@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
+  <title id="t">The same string-length comparator written three ways, shrinking from a five-line anonymous class to a lambda to a one-word method reference</title>
+  <rect width="1200" height="630" fill="#f5f0e6"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- 1. anonymous class -->
+    <text x="80" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.5" fill="#d2402a">BEFORE JAVA 8 · ANONYMOUS CLASS</text>
+    <rect x="80" y="96" width="1040" height="200" rx="6" fill="#1a1816"/>
+    <text font-size="22" fill="#f5f0e6">
+      <tspan x="110" y="140">Collections.sort(words, <tspan fill="#e8846f">new</tspan> Comparator&lt;String&gt;() {</tspan>
+      <tspan x="146" y="176"><tspan fill="#e8846f">public int</tspan> compare(String s1, String s2) {</tspan>
+      <tspan x="182" y="212"><tspan fill="#e8846f">return</tspan> Integer.compare(s1.length(), s2.length());</tspan>
+      <tspan x="146" y="248">}</tspan>
+      <tspan x="110" y="276">});</tspan>
+    </text>
+    <!-- 2. lambda -->
+    <text x="80" y="356" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.5" fill="#d2402a">JAVA 8 · LAMBDA</text>
+    <rect x="80" y="374" width="980" height="64" rx="6" fill="#1a1816"/>
+    <text x="110" y="413" font-size="19.5" fill="#f5f0e6">Collections.sort(words, (s1, s2) -&gt; Integer.compare(s1.length(), s2.length()));</text>
+    <!-- 3. method reference -->
+    <text x="80" y="498" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.5" fill="#d2402a">JAVA 8 · METHOD REFERENCE</text>
+    <rect x="80" y="516" width="610" height="64" rx="6" fill="#d2402a"/>
+    <text x="110" y="556" font-size="22" fill="#f5f0e6">words.sort(comparingInt(String::length));</text>
+  </g>
+  <!-- shrink markers -->
+  <g fill="none" stroke="#1a1816" stroke-width="1.5" stroke-dasharray="4 5">
+    <path d="M1120 296 L1060 374"/>
+    <path d="M1060 438 L690 516"/>
+  </g>
+  <g font-family="Georgia, serif" font-style="italic" font-size="20" fill="#5b554d">
+    <text x="1100" y="352">5 lines</text>
+    <text x="900" y="490">1 line</text>
+    <text x="712" y="556">1 idea</text>
+  </g>
+</svg>

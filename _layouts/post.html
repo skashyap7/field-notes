@@ -11,6 +11,7 @@ layout: default
       {% assign words = content | number_of_words %} &middot; {{ words | divided_by: 220 | plus: 1 }} min read
     </p>
   </header>
+  {% if page.image %}<figure class="note-hero"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}"></figure>{% endif %}
   <div class="prose">{{ content }}</div>
   {% if page.tags.size > 0 %}
   <p class="tags">{% for t in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">#{{ t }}</a>{% endfor %}</p>
