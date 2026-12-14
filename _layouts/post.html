@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="note">
+  <header class="note-head">
+    <p class="rubric">{{ page.kind | default: 'Note' }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="standfirst">{{ page.subtitle }}</p>{% endif %}
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>
+      {% assign words = content | number_of_words %} &middot; {{ words | divided_by: 220 | plus: 1 }} min read
+    </p>
+  </header>
+  <div class="prose">{{ content }}</div>
+  {% if page.tags.size > 0 %}
+  <p class="tags">{% for t in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">#{{ t }}</a>{% endfor %}</p>
+  {% endif %}
+  <nav class="pager">
+    {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>Older</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Newer</small>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article>

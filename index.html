@@ -1,0 +1,11 @@
+---
+layout: home
+---
+<section class="latest">
+  <header class="section-head">
+    <h2>Latest</h2>
+    <a href="{{ '/notes/' | relative_url }}">Everything &rarr;</a>
+  </header>
+  {% assign recent = site.posts | slice: 0, 8 %}
+  {% include note-list.html posts=recent %}
+</section>

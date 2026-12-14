@@ -1,0 +1,14 @@
+---
+layout: default
+title: Tags
+permalink: /tags/
+---
+<header class="index-head"><h1>Tags</h1></header>
+{% assign tags = site.tags | sort %}
+<p class="tag-cloud">{% for t in tags %}<a href="#{{ t[0] | slugify }}">#{{ t[0] }} <sup>{{ t[1].size }}</sup></a>{% endfor %}</p>
+{% for t in tags %}
+<section class="year" id="{{ t[0] | slugify }}">
+  <h2>#{{ t[0] }}</h2>
+  {% assign tposts = t[1] %}{% include note-list.html posts=tposts %}
+</section>
+{% endfor %}

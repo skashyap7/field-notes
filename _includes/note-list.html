@@ -1,0 +1,12 @@
+<ol class="note-list">
+  {% for post in include.posts %}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time>
+      <span class="note-title">{{ post.title }}</span>
+      {% if post.kind %}<span class="kind kind-{{ post.kind | slugify }}">{{ post.kind }}</span>{% endif %}
+      <span class="note-excerpt">{{ post.excerpt | strip_html | truncatewords: 26 }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>

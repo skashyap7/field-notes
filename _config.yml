@@ -1,0 +1,30 @@
+# ── Site settings ─────────────────────────────────────────────
+title: "Field Notes"
+tagline: "Notes on things, and musings on the rest."
+author: "Your Name"
+description: "A personal notebook: notes, half-thoughts and musings."
+
+# If the repo is named <username>.github.io leave baseurl empty.
+# If it's a project repo (e.g. github.com/you/notes), set baseurl: "/notes"
+url: ""
+baseurl: ""
+
+permalink: /notes/:year/:month/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
