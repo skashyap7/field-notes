@@ -4,11 +4,12 @@ A personal notes and musings site for GitHub Pages. The front page opens with a 
 
 ## Publish it
 
-1. Push this folder to a new GitHub repository.
-2. In the repo, open **Settings → Pages**. Under **Source**, choose **Deploy from a branch**, then **main** / **(root)**.
-3. If the repo isn't named `<username>.github.io`, set `baseurl: "/<repo-name>"` in `_config.yml`.
+Every push to `main` runs `.github/workflows/pages.yml`, which builds the site with Jekyll and deploys it to GitHub Pages.
 
-The site goes live at `https://<username>.github.io/<repo-name>/` about a minute later.
+1. In the repo, open **Settings → Pages** and set **Source** to **GitHub Actions** (one time only).
+2. Push to `main`. The site goes live at `https://skashyap7.github.io/field-notes/`.
+
+If you rename the repo, update `baseurl` in `_config.yml` to match.
 
 ## Write a note
 

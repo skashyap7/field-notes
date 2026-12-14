@@ -6,8 +6,8 @@ description: "A personal notebook: notes, half-thoughts and musings."
 
 # If the repo is named <username>.github.io leave baseurl empty.
 # If it's a project repo (e.g. github.com/you/notes), set baseurl: "/notes"
-url: ""
-baseurl: ""
+url: "https://skashyap7.github.io"
+baseurl: "/field-notes"
 
 permalink: /notes/:year/:month/:title/
 markdown: kramdown
