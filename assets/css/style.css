@@ -133,7 +133,7 @@ img { max-width: 100%; height: auto; }
 .meta { font: .8rem var(--sans); color: var(--ink-soft); border-bottom: 1px solid var(--rule); padding-bottom: 1.25rem; margin-bottom: 2rem; }
 
 .prose > :first-child::first-letter { float: left; font-size: 3.6em; line-height: .85; padding: .06em .1em 0 0; font-weight: 700; color: var(--ink); }
-.prose h2 { font-size: 1.6rem; margin: 2.4rem 0 .6rem; letter-spacing: -.01em; }
+.prose h2 { font-size: 1.6rem; line-height: 1.2; margin: 2.4rem 0 .6rem; letter-spacing: -.01em; }
 .prose h3 { font: 600 1.05rem var(--sans); margin: 2rem 0 .4rem; }
 .prose blockquote { margin: 2rem 0; padding: 0 0 0 1.25rem; border-left: 3px solid var(--accent); font-size: 1.3rem; font-style: italic; color: var(--ink-soft); }
 .prose code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--paper-2); padding: .1em .35em; border-radius: 3px; }
@@ -152,3 +152,8 @@ img { max-width: 100%; height: auto; }
 .pager a { text-decoration: none; font-weight: 600; max-width: 48%; }
 .pager .next { text-align: right; }
 .pager small { display: block; font: 600 .7rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .25rem; }
+.project-meta { font: 500 .8rem/1.5 var(--sans); color: var(--ink-soft); margin: -.3rem 0 1rem; }
+.project-meta a { color: var(--ink); }
+.projects h2 { border-top: 1px solid var(--rule); padding-top: 2rem; }
+.projects h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.projects > p:nth-of-type(2)::first-letter, .prose.projects > :first-child::first-letter { all: unset; }
