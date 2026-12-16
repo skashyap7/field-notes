@@ -35,6 +35,32 @@ Apache Tika identifies and extracts content from thousands of file formats, part
 
 The TREC Polar Dynamic Domain dataset is a large crawl of polar research data in every file format imaginable. With my team, I measured how diverse its file types really were, ran language and metadata detection across it, and evaluated how well different content-extraction methods worked. We visualised the results in D3, and the visualisations were merged into the [polar.usc.edu](https://github.com/USCDataScience/polar.usc.edu) showcase. This is also where the Tika fix came from.
 
+## Research: benchmarking NoSQL technologies
+
+<p class="project-meta"><em>Benchmarking and Analysis of NoSQL Technologies</em> · Suman Kashyap, Shruti Zamwar, Tanvi Bhavsar, Snigdha Singh · Cummins College of Engineering for Women, Pune · <em>International Journal of Emerging Technology and Advanced Engineering</em>, 3(9), pp. 422–426, September 2013 · Cited by 19 · <a href="https://www.ijetae.com/files/Volume3Issue9/IJETAE_0913_66.pdf">PDF</a></p>
+
+In 2013 every NoSQL database promised speed, scale "on demand" and high availability, and almost nobody had tested those claims. So we did. We took the four most popular options of the day, two column stores (**Cassandra** and **HBase**) and two document stores (**MongoDB** and **CouchDB**), and benchmarked them with Yahoo!'s YCSB on three tiers:
+
+- **Performance:** latency under load, from the average out to the 95th and 99th percentiles.
+- **Scalability:** adding nodes, up to five of them on a single machine with 4 GB of RAM, and watching whether latency held.
+- **Availability:** killing nodes over SSH and checking whether the data was still there.
+
+We also wrote our own workloads, using a Node.js generator that produced up to 100 GB of data, and added aggregation queries on top.
+
+<figure>
+  <img src="{{ '/assets/images/nosql/fig-3-1-latency-histogram.png' | relative_url }}" alt="Bar chart: number of operations completed at 0, 1 and 2 milliseconds. HBase 7, 574 and 363; MongoDB 4,223, 729 and 28.">
+  <figcaption>Fig. 3.1 from the paper. HBase vs MongoDB: how many operations finished at each latency.</figcaption>
+</figure>
+
+<figure>
+  <img src="{{ '/assets/images/nosql/fig-3-2-min-max-insert-latency.png' | relative_url }}" alt="Bar chart of latency in milliseconds. Minimum: HBase 0.898, MongoDB 0.329. Maximum: HBase 575.17, MongoDB 132.9. Insert: HBase 6.24, MongoDB 3.613.">
+  <figcaption>Fig. 3.2 from the paper. HBase vs MongoDB: minimum, maximum and insert latency.</figcaption>
+</figure>
+
+**What we found:** there's no free lunch. Cassandra had lower read latency on read-heavy workloads and scaled well as we added nodes. HBase won on write-heavy workloads, with lower update latency. Every result was a tradeoff baked into how the database was built, which is the "it depends" answer, now with graphs.
+
+Nineteen citations later, it's still the start of a long habit: I don't trust a datastore until I've load-tested it.
+
 ## And one just for fun
 
 <p class="project-meta"><a href="https://github.com/skashyap7/PinkFloydMOTD">PinkFloydMOTD</a> · Python</p>
